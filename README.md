@@ -996,25 +996,21 @@ In the `VLAN -> 802.1Q VLAN Configuration` tab, enable VLAN support using the `E
 
 On each RPi, replace four files in the `/etc/systemd/network` directory with their new version defining the VLAN configuration. Those new versions are available in this repository in directory `vlanned/etc/systemd/network`- copy them to your RPis.
 
-You are encouraged to review these files to learn how a persistent configuration of virtual network devices can be achieved in Linux. The files contain explanation of each construct used. After uploading them, it should be sufficient to restart only the networking system with the following commands:
-
-
 You are encouraged to review these files to learn how persistent configuration of VLANs can be achieved in Linux. The files contain explanation of each construct used. After uploading them to all RPis, you can restart the RPis. To do that first stop OpenStack by running `kolla-ansible stop -i multinode --yes-i-really-really-mean-it`, then `reboot` the RPis, and finally resume OpenStack by running `kolla-ansible deploy-containers -i multinode`. Otherwise (pure reboot of the RPis without stopping OpenStack first) you risk OpenStack becoming unstable.
 
-Alternatively, if you can reach your RPis using Linksys WiFi access point or serial port (GPIO), you can avoid shuting down OpenStack by restarting only the networking system with the following commands:
+Alternatively, if you can reach your RPis using Linksys WiFi access point, you can avoid shuting down OpenStack by restarting only the networking system with the following commands:
 
 ```
 $ ip link set down brmux
 $ ip link del dev brmux
 $ systemctl restart systemd-networkd
 ```
-Using a separate WiFi port in thi case is necessary because setting down/deleting `brmux`breaks the ssh session. In our experience, setting down and deleting `brmux` turned out to be necessary to fully recover the communication. Notice that `brmux` will be recreated due to its declaration in the configuration files. 
-To access RPi board using WiFi you have to activate WiFi access point on the Linksys router according to [this description](images/Linksys-set-cable-and-wifi-segments.pdf), enable WiFi on the board in your netplan file `50-cloud-init.yaml`, and run `netplan generate`. 
+Using a separate WiFi port in this case is necessary because setting down/deleting `brmux` breaks the ssh session and it would be impossible to restart systemd-networkd without a secondary communication point. And in our experience, setting down and deleting `brmux` turned out to be necessary to fully recover the communication with the cluster. Notice that `brmux` will be recreated due to its declaration in the configuration files. To access RPi board using WiFi you have to activate WiFi access point on your Linksys router according to [this description](images/Linksys-set-cable-and-wifi-segments.pdf), enable WiFi on the board in your netplan file `50-cloud-init.yaml` with appropriate settings, and run `netplan generate`. 
 
 > [!Important]
 > Remember that you should only replace the files located in the `vlanned/etc/systemd/network` directory, **leaving all other files** already present in the `/etc/systemd/network` directory on the RPi devices **untouched**. Otherwise you will cut off remote access to your RPis unless you enable WiFi access to the boards before. As a last resort, to avoid a complete reinstallation, you will need to connect your RPis to a monitor, keyboard, and mouse.
 
-After completing the above steps, VLANs 101, 102 and 103 will also be activated in the virtual devices on our RPi hosts. This will make these networks finally ready for building OpenStack VLAN provider networks on top of them.
+After completing the above steps, VLANs 101, 102 and 103 will be activated across your cluster from TP-Link up to the virtual devices on our RPi hosts. This will make these networks ready for building OpenStack VLAN provider networks on top of them.
 
 ### 7.ii Creating and using VLAN provider networks
 
