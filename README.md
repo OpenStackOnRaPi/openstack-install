@@ -767,7 +767,7 @@ resume_guests_state_on_host_boot = true
 #for RPi 5 enable cortex-a76 <== maybe for the future, but currently cortex-a76 is not supported in libvirt installed in 2023.1 and 2025.1 Kolla-Ansible releases
 #for RPi 4 enable cortex-a72
 #[libvirt]
-# qemu works only for RPi 4; if you really want, it enable all three settings that follow
+# qemu works only for RPi 4 and is slow; if you really want it, enable all three settings that follow
 #virt_type = qemu
 #cpu_mode = custom
 #cpu_models = cortex-a72
