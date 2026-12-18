@@ -274,23 +274,24 @@ SCHEMATIC VIEW OF RPi INTERNAL NETWORK TO EMULATE REAL DC NETWORK ENVIRONMENT
 network_interface, veth0          neutron_external_interface, veth1
 (OStack services, tenant nets)    (provider networks, tenant routers, floating IPs for external traffic)
 static IP addr 192.168.10.xy/24   no IP address assigned (Kolla-Ansible expects this)
- 
-                                                    OPENSTACK HOST NETWORK DOMAIN ("host-internal" in production setups)
+
+                                                    *** OPENSTACK HOST NETWORK DOMAIN ("host-internal" in production setups)
                                                     - under Nova/Neutron governance
-    +---------+                     +---------+
-### |  veth0  | ################### |   veth1 | ##  - interfaces to be specified in globals.yml, used by Kolla-Ansible and OpenStack;
-    +----┬----+                     +----┬----+     - they correspond to physical network cards (interfaces) in a production server
-         |                               |          - tagged VLANS will be configured for veth1 in case of using VLAN provider networks
+                                                   
+    +---------+                     +---------+     - interfaces to be specified in globals.yml, used by Kolla-Ansible and OpenStack;
+### |  veth0  | ################### |   veth1 | ##  - they correspond to physical network cards (interfaces) in a production server
+    +----┬----+                     +----┬----+     - tagged VLANS will be configured for veth1 in case of using VLAN provider networks
+         |                               |          
+         |                               |          *** DATA CENTER NETWORK DOMAIN (this would be a physical network in production setups),
+         | <-------- veth pairs -------> |          - under DC admin governance
          |                               |
-         | <-------- veth pairs -------> |          DATA CENTER NETWORK DOMAIN (this would be "physical" network in production setups),
-         |                               |          - under DC admin governance
-    +----┴----+                     +----┴----+ 
-    | veth0br |                     | veth1br |     - in case of using VLAN provider networks, tagged VLANs have to be configured by 
-    +----┬----+                     +----┬----+      the admin starting from eth0 across veth1br to veth1
-    +----┴-------------------------------┴----+
-    |                   brmux                 |     - L2 device, does not need IP address, tagged VLANs have to be configured here
-    +---------------------┬-------------------+       in case of using provider VLAN networks (tagged VLANs extend towards veth1) 
-                          |                         - corresponds to a physical switch in data center L2 network
+    +----┴----+                     +----┴----+     - in case of using VLAN provider networks, tagged VLANs have to be configured by
+    | veth0br |                     | veth1br |       the admin across eth0, veth1br to veth1
+    +----┬----+                     +----┬----+ 
+    +----┴-------------------------------┴----+     - br mux is an L2 device, does not need IP address, tagged VLANs have to be configured here
+    |                   brmux                 |       in case of using provider VLAN networks (tagged VLANs extend towards veth1) 
+    +---------------------┬-------------------+     - logically, it corresponds to a physical switch in data center L2 network
+                          |                         
    Raspberry Pi      +----┴----+
 #################### |  eth0   | #################  - physical interface of RPi (taken by brmux), needs no IP address, but tagged
                      +---------+                      VLANs have to be configured for eth0 in case of using VLAN provider networks
