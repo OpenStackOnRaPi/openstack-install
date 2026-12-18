@@ -1080,25 +1080,27 @@ As an additional exercise, you can use VLAN to isolate the traffic of the flat p
 
 A practical benefit of employing this additional encapsulation can be an increase in the security of the physical portion of our network infrastructure (while not a fundamental change in our case, it is worth mentioning). From an educational perspective, we believe the procedure described here provides a better understanding of the essence of the VLAN provider network concept within OpenStack.
 
-Follow the steps described below. Notice that the order of operations matters (stop OpenStack containers, reconfigure the RPis, restart the RPis to activate the new VLAN in `eth0/brmux`, then set the new VLAN in the TP-Link, and only then deploy OpenStack containers again).
+Follow the steps described below. Notice that the order of operations matters (stop OpenStack containers, reconfigure the RPis, reboot the RPis to activate the new VLAN in `eth0/brmux`, then configure the new VLAN in the TP-Link, and only then deploy OpenStack containers again).
 
-* Similarly to the **_Important_** note from [section 7.i.b](#7ib_setting_vlans_on_the_rpi_hosts), it is recommended to stop OpenStack containers first and resume it once all VLAN configurations in this section have been completed.
+* Stop containers: Similarly to the **_Important_** note from [section 7.i.b](#7ib_setting_vlans_on_the_rpi_hosts), it is recommended to stop OpenStack containers first and resume it once all VLAN configurations in this section have been completed.
 
-* Now, uncomment VLAN2 declarations (the parts related to `[BridgeVLAN] VLAN=2`) in network files `02-ost-eth0.network`, `10-ost-net-ext-veth1br.network` and `10-ost-net-itf-veth0br.network` in the `/etc/systemd/network directory`.
+* Reconfigure the RPis: Now, uncomment VLAN2 declarations (the parts related to `[BridgeVLAN] VLAN=2`) in network files `02-ost-eth0.network`, `10-ost-net-ext-veth1br.network` and `10-ost-net-itf-veth0br.network` in the `/etc/systemd/network directory`.
 
-* Declare the additional VLAN in the TP-Link switch (we set VLAN ID = 2 but anthing different from the VLAN IDs already reserved for OpenStack provider networks will be fine). As before, you do this in the `VLAN -> 802.1Q VLAN Configuration` tab.
+* Reboot the RPis or the networking (via WiFi) as described in the previous subsection. (This step is needed because TP-Link already operates on VLAN2 and tags the Linksys traffic, but the RPi side needs a reboot to start serving VLAN2; otherwise untagged flat network traffic will be blocked.)
+
+* Configure new VLAN in TP-Link: Declare the additional VLAN in the TP-Link switch (we set VLAN ID = 2 but anthing different from the VLAN IDs already reserved for OpenStack provider networks will be fine). As before, you do this in the `VLAN -> 802.1Q VLAN Configuration` tab. In the `VLAN -> 802.1Q PVID Setting` tab, set the VLAN ID 2 on Port 5 to tag the traffic from the router (Linksys) directed to the cluster.
+
+<p align="center">
+ <img src=images/tplink-pvid2.png width='60%' />
+</p>
 
 <p align="center">
  <img src=images/tplink-vlan2.png width='60%' />
 </p>
 
-* Reboot the RPis or the networking (via WiFi) as described in the previous subsection. (This step is needed because TP-Link already operates on VLAN2 and tags the Linksys traffic, but the RPi side needs a reboot to start serving VLAN2; otherwise untagged flat network traffic will be blocked.)
 
-* Finally, in the `VLAN -> 802.1Q PVID Setting` tab, set the VLAN ID 2 on Port 5 to tag the traffic from the router (Linksys) directed to the cluster.
 
-<p align="center">
- <img src=images/tplink-pvid2.png width='60%' />
-</p>
+
 
 As before, you should now be able to access OpenStack via the dashboard or the OpenStack CLI (this time over VLAN-isolated connection in the TP-Link<->RPi network segment).
 
