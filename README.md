@@ -1088,7 +1088,8 @@ Follow the steps described below. Notice that the order of operations matters (s
 
 * Reboot the RPis or the networking (via WiFi) as described in the previous subsection. (This step is needed because TP-Link already operates on VLAN2 and tags the Linksys traffic, but the RPi side needs a reboot to start serving VLAN2; otherwise untagged flat network traffic will be blocked.)
 
-* Configure new VLAN in TP-Link: Declare the additional VLAN in the TP-Link switch (we set VLAN ID = 2 but anthing different from the VLAN IDs already reserved for OpenStack provider networks will be fine). As before, you do this in the `VLAN -> 802.1Q VLAN Configuration` tab. In the `VLAN -> 802.1Q PVID Setting` tab, set the VLAN ID 2 on Port 5 to tag the traffic from the router (Linksys) directed to the cluster.
+* Configure new VLAN in TP-Link: Declare the additional VLAN in the TP-Link switch (we set VLAN ID = 2 but anthing different from the VLAN IDs already reserved for OpenStack provider networks will be fine). You do this in two steps.
+  * As before, in the `VLAN -> 802.1Q VLAN Configuration` tab. In the `VLAN -> 802.1Q PVID Setting` tab, set the VLAN ID 2 on Port 5 to tag the traffic from the router (Linksys) directed to the cluster.
 
 <p align="center">
  <img src=images/tplink-pvid2.png width='60%' />
