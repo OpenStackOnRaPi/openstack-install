@@ -87,7 +87,7 @@ All procedures described in this guide assume compliance with the setup options 
    * the RPis are equipped with 802.3af/at PoE HAT from Waveshare (PoE is optional but simplifies cluster wiring) 
    * they are powered form TP-Link TL-SG105PE switch (it supports 802.1Q which can be used to set multiple VLAN provider networks in OpenStack)
    * TP-Link switch is connected to a local router with DHCP enabled to isolate the network segment of OpenStack DC from the rest of the local network infrastructure
-   * **reserve a pool of IP addresses for the use by OpenStack** on your local router as described in subsection 3.i.
+   * **reserve a pool of IP addresses for the use by OpenStack** on your local router as described in [subsection 3.i](#3i-local-network-preparation).
 5. Virtualization
    * we have successfully tested qemu and KVM on Raspberry Pi 4, and KVM on Raspberry Pi 5 (qemu does not work correctly on Raspberry Pi 5 with standard Kolla-Ansible installation).
 
