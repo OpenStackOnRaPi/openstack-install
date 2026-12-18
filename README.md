@@ -1012,7 +1012,7 @@ Using a separate WiFi port in thi case is necessary because setting down/deletin
 To access RPi board using WiFi you have to activate WiFi access point on the Linksys router according to [this description](images/Linksys-set-cable-and-wifi-segments.pdf), enable WiFi on the board in your netplan file `50-cloud-init.yaml`, and run `netplan generate`. 
 
 > [!Important]
-> Remember that you should only replace the files located in the `vlanned/etc/systemd/network` directory, **leaving all other files** already present in the `/etc/systemd/network` directory on the RPi devices untouched. Otherwise you will cut off remote access to your RPis unless you enable WiFi access to the boards before. As a last resort, to avoid a complete reinstallation, you will need to connect your RPis to a monitor, keyboard, and mouse.
+> Remember that you should only replace the files located in the `vlanned/etc/systemd/network` directory, **leaving all other files** already present in the `/etc/systemd/network` directory on the RPi devices **untouched**. Otherwise you will cut off remote access to your RPis unless you enable WiFi access to the boards before. As a last resort, to avoid a complete reinstallation, you will need to connect your RPis to a monitor, keyboard, and mouse.
 
 After completing the above steps, VLANs 101, 102 and 103 will also be activated in the virtual devices on our RPi hosts. This will make these networks finally ready for building OpenStack VLAN provider networks on top of them.
 
