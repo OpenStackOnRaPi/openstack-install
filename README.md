@@ -1008,8 +1008,8 @@ $ ip link set down brmux
 $ ip link del dev brmux
 $ systemctl restart systemd-networkd
 ```
-Using separate WiFi port in thi case is necessary because setting down/deleting `brmux`breaks the ssh session. In our experience, setting down and deleting `brmux` turned out to be necessary to fully recover the communication. Notice that `brmux` will be recreated due to its declaration in the configuration files. 
-To access RPi board using WiFi you have to activate WiFi access point on the Linksys router (this AP should be configured with a separate subnetwork/IP CIDR), enable WiFi on the board in your netplan file `50-cloud-init.yaml`, and run `netplan generate`. 
+Using a separate WiFi port in thi case is necessary because setting down/deleting `brmux`breaks the ssh session. In our experience, setting down and deleting `brmux` turned out to be necessary to fully recover the communication. Notice that `brmux` will be recreated due to its declaration in the configuration files. 
+To access RPi board using WiFi you have to activate WiFi access point on the Linksys router according to [this description](#images/Linksys-set-cable-and-wifi-segments.htm), enable WiFi on the board in your netplan file `50-cloud-init.yaml`, and run `netplan generate`. 
 
 > [!Important]
 > Remember that you should only replace the files located in the `vlanned/etc/systemd/network` directory, **leaving all other files** already present in the `/etc/systemd/network` directory on the RPi devices untouched. Otherwise you will cut off remote access to your RPis unless you enable WiFi access to the boards before. As a last resort, to avoid a complete reinstallation, you will need to connect your RPis to a monitor, keyboard, and mouse.
