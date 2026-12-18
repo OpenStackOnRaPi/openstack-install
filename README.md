@@ -1082,7 +1082,7 @@ A practical benefit of employing this additional encapsulation can be an increas
 
 Follow the steps described below. Notice that the order of operations matters (stop OpenStack containers, reconfigure the RPis, reboot the RPis to activate the new VLAN in `eth0/brmux`, then configure the new VLAN in the TP-Link, and only then deploy OpenStack containers again).
 
-* Stop containers: Similarly to the **_Important_** note from [section 7.i.b](#7ib_setting_vlans_on_the_rpi_hosts), it is recommended to stop OpenStack containers first and resume it once all VLAN configurations in this section have been completed.
+* Stop containers: Similarly to the **_Important_** note from [section 7.i.b](#7ib-setting-vlans-on-the-rpi-hosts), it is recommended to stop OpenStack containers first and resume it once all VLAN configurations in this section have been completed.
 
 * Reconfigure the RPis: Now, uncomment VLAN2 declarations (the parts related to `[BridgeVLAN] VLAN=2`) in network files `02-ost-eth0.network`, `10-ost-net-ext-veth1br.network` and `10-ost-net-itf-veth0br.network` in the `/etc/systemd/network directory`.
 
