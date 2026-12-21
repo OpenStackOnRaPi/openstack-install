@@ -1023,7 +1023,7 @@ Before you run this experiment, first create a new regular project (e.g. `my-pro
 
 Once regular projec/user are ready connect as `admin` to OpenStack using OpenStack command line tool (source appropriate rc file).
 
-With a slight modification of how a provider network is created in file `init-runonce.2025.1.cirros`, we can create a provider network dedicated to a tenant. First, create a VLAN based provider network and a subnetwork. Note that this time the created provider network is not `shared`. In the example below, we use VLAN 101 for that.
+With a slight modification of how a provider network is created in file `init-runonce.2025.1.cirros`, we can create a provider network dedicated to a tenant. First, create a VLAN based provider network and a subnetwork. Note that this time the created provider network is not `shared`. In the example below, we use VLAN 101 for that, and the network and subnetwork are named `dedicated_provider_net` and `dedicated-provider-subnet`, respectively.
 
 ```
 # create the provider network
