@@ -276,8 +276,8 @@ network_interface, veth0          neutron_external_interface, veth1
 static IP addr 192.168.10.xy/24   no IP address assigned (Kolla-Ansible expects this)
 
                                                     *** OPENSTACK HOST NETWORK DOMAIN ("host-internal" in production setups)
-                                                    - under Nova/Neutron governance
-                                                   
+ tenant, API, and                provider network   - under Nova/Neutron governance
+ management traffic                   traffic                               
     +---------+                     +---------+     - interfaces to be specified in globals.yml, used by Kolla-Ansible and OpenStack;
 ### |  veth0  | ################### |   veth1 | ##  - they correspond to physical network cards (interfaces) in a production server
     +----┬----+                     +----┬----+     - tagged VLANS will be configured for veth1 in case of using VLAN provider networks
