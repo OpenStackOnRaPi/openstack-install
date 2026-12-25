@@ -514,7 +514,7 @@ $ sudo apt update && sudo apt upgrade
 
   * Now, when using VirtualBox, install GuestAdditions - refer, e.g., to [this](https://linuxconfig.org/installing-virtualbox-guest-additions-on-ubuntu-24-04) 
     
-  * Enable passwordless sudo logging on the management host (required by Ansible) and reboot (reboot is necessary for guaranteeing Ansible permissions if you make all the installation in one attempt)
+  * Enable passwordless sudo logging on the management host (will be used by Ansible) and reboot (reboot is necessary for activating Ansible permissions if you make all the installation in one attempt)
   ```
 $ sudo apt install sshpass
 $ sudo reboot
@@ -556,7 +556,7 @@ $ docker run hello-world
 ## 5. Kolla-Ansible and OpenStack installation
 
 > [!Note]
-> In the following, we assume `ubuntu@labs:~/labs/ostack$` to be the working (current) directory. When copy-pasting, adjust the commands according to your environment. In this guide, we will configure a small subset of Kolla-Ansible options. Interested readers can refer to [Kolla-ansible documentation guide](https://docs.openstack.org//kolla-ansible/latest/doc-kolla-ansible.pdf) to learn more about its options and commands.
+> In the following, we assume `ubuntu@labs:~/labs/ostack$` to be the working (current) directory. When copy-pasting, adjust the commands according to your environment. In this guide, we will configure a small subset of Kolla-Ansible options. Interested readers can consult [Kolla-ansible documentation guide](https://docs.openstack.org//kolla-ansible/latest/doc-kolla-ansible.pdf) learn more about all the options and commands available in the tool.
 
 ### 5.i Kolla-Ansible installation
 
