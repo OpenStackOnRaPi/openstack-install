@@ -556,7 +556,7 @@ $ docker run hello-world
 ## 5. Kolla-Ansible and OpenStack installation
 
 > [!Note]
-> In the following, we assume `ubuntu@labs:~/labs/ostack$` to be the working (current) directory. When copy-pasting, adjust the commands according to your environment. In this guide, we will configure a small subset of Kolla-Ansible options. Interested readers can consult [Kolla-ansible documentation guide](https://docs.openstack.org//kolla-ansible/latest/doc-kolla-ansible.pdf) learn more about all the options and commands available in the tool.
+> In the following, we assume `ubuntu@labs:~/labs/ostack$` to be the working (current) directory. When copy-pasting, adjust the commands according to your environment. In this guide, we will configure a small subset of Kolla-Ansible options. Interested readers can consult [Kolla-ansible documentation guide](https://docs.openstack.org//kolla-ansible/latest/doc-kolla-ansible.pdf) to learn more about all the options and commands available in the tool.
 
 ### 5.i Kolla-Ansible installation
 
