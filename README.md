@@ -250,7 +250,7 @@ $ sudo apt-get update && sudo apt-get -y install netplan.io
 ### 3.iii RPi network model
 
 > [!TIP]
-> **Brief description:** Learn the network model for our OpenStack installation. As we work with Netplan and networkd it is first needed to disable NetworkManager backend and start systemd-networkd, and install Netplan. Prepare networkd and Netplan files for persistent configuration of network devices according to our model. Configuration can follow two tracks. The first one is applicable if one does not plan to introduce VLAN tagged provider networks in the OpenStack cluster. The second track assumes that we first create only a flat provider network, but later (section 7) extend this configuration to also allow for VLAN tagged provider networks in the OpenStack cluster.
+> **Brief description:** Learn the network model for our OpenStack installation. As we work with Netplan and networkd it is first needed to disable NetworkManager backend and start systemd-networkd, and install Netplan. Prepare networkd and Netplan files for persistent configuration of network devices according to our model. Configuration can follow one of two tracks. The first one is applicable if you do not plan to introduce VLAN tagged provider networks in your OpenStack cluster. The second track assumes that you first create only a flat provider network, but later (section 7) extend this configuration to also allow for VLAN tagged provider networks in the cluster.
 
 #### Network configuration options
 
