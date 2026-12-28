@@ -643,6 +643,8 @@ $ cat /etc/hosts
 
 1. Prepare passwords.yml file
 
+   This file stores the passwords, API keys, UUIDs, and SSH keypairs used to deploy and wire together an OpenStack cluster. They are used internally by the OpenStack modules to communicate with each other, a we will need one of the passwords - keystone_admin_password - to be able to access Horizon as the administrator (see below).
+
   * Generate passwors in file ```/etc/kolla/passwords.yml```
 
 ```
