@@ -250,7 +250,7 @@ sudo reboot          # just for any case
 
    * For **[Raspberry Pi OS] starting form Debian13/Trixie**
 
-   For details, check `man swap.conf` on your Raspbbery Pi OS. At the moment we stay with default settings (automatic use of `zram+file` mechanism). To be monitored with top/htop to detect potantial problems and adjust the settings.
+   For details, check `man swap.conf` on your Raspbbery Pi OS. At the moment we stay with default settings (automatic use of `zram+file` mechanism). To be monitored with top/htop to detect potential problems and adjust the settings.
 
 
    * For **[Ubuntu] 24.04**
